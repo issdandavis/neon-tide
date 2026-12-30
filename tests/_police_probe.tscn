@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://tests/_police_probe.gd" id="2_probe"]
+
+[node name="Probe" type="Node3D"]
+script = ExtResource("2_probe")
+
+[node name="World" parent="." instance=ExtResource("1_main")]

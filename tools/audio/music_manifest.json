@@ -1,0 +1,49 @@
+{
+  "channels": 2,
+  "format": "ogg (libvorbis -q:a 5)",
+  "generator": "tools/audio/gen_music.py",
+  "sample_rate": 44100,
+  "tracks": {
+    "ambient_menu.ogg": {
+      "bars": 16,
+      "bpm": 60.0,
+      "duration_s": 64.0,
+      "file": "assets/audio/music/ambient_menu.ogg",
+      "peak_dbfs": -5.92,
+      "rms_dbfs": -20.03
+    },
+    "radio_marea.ogg": {
+      "bars": 24,
+      "bpm": 96.0,
+      "duration_s": 60.0,
+      "file": "assets/audio/music/radio_marea.ogg",
+      "peak_dbfs": -1.11,
+      "rms_dbfs": -17.56
+    },
+    "radio_neon_drive.ogg": {
+      "bars": 32,
+      "bpm": 100.0,
+      "duration_s": 76.8,
+      "file": "assets/audio/music/radio_neon_drive.ogg",
+      "peak_dbfs": -0.87,
+      "rms_dbfs": -16.99
+    },
+    "radio_night_race.ogg": {
+      "bars": 32,
+      "bpm": 128.0,
+      "duration_s": 60.0,
+      "file": "assets/audio/music/radio_night_race.ogg",
+      "peak_dbfs": -0.9,
+      "rms_dbfs": -15.72
+    },
+    "radio_sunset_boulevard.ogg": {
+      "bars": 24,
+      "bpm": 84.0,
+      "duration_s": 68.571,
+      "file": "assets/audio/music/radio_sunset_boulevard.ogg",
+      "peak_dbfs": -0.98,
+      "rms_dbfs": -18.0
+    }
+  }
+}
+
