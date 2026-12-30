@@ -1,0 +1,458 @@
+{
+  "body_fall": {
+    "duration_s": 0.4,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.21
+  },
+  "car_door": {
+    "duration_s": 0.35,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.9
+  },
+  "car_start": {
+    "duration_s": 0.9,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.45
+  },
+  "cash": {
+    "duration_s": 0.4,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -9.88
+  },
+  "city_loop": {
+    "duration_s": 8.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.99
+  },
+  "cleared": {
+    "duration_s": 0.6,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.77
+  },
+  "crash_1": {
+    "duration_s": 0.8,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.44
+  },
+  "crash_2": {
+    "duration_s": 1.0,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.62
+  },
+  "crash_3": {
+    "duration_s": 1.2,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.72
+  },
+  "crickets_loop": {
+    "duration_s": 4.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -15.97
+  },
+  "crowd_loop": {
+    "duration_s": 6.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -5.49
+  },
+  "engine_boat_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -3.85
+  },
+  "engine_car_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -4.21
+  },
+  "engine_heli_loop": {
+    "duration_s": 0.5,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -5.43
+  },
+  "engine_jet_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -3.58
+  },
+  "engine_plane_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -4.69
+  },
+  "engine_sport_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -4.65
+  },
+  "engine_truck_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -3.32
+  },
+  "explosion_big": {
+    "duration_s": 2.5,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.39
+  },
+  "explosion_small": {
+    "duration_s": 1.5,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.18
+  },
+  "firework_burst": {
+    "duration_s": 3.2,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.83
+  },
+  "firework_crackle": {
+    "duration_s": 2.0,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -21.54
+  },
+  "firework_launch": {
+    "duration_s": 1.8,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -15.9
+  },
+  "glass_break": {
+    "duration_s": 0.7,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.29
+  },
+  "horn": {
+    "duration_s": 0.6,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -5.14
+  },
+  "impact_concrete": {
+    "duration_s": 0.25,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.63
+  },
+  "impact_flesh": {
+    "duration_s": 0.2,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.71
+  },
+  "impact_metal": {
+    "duration_s": 0.3,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.14
+  },
+  "npc_pain_1": {
+    "duration_s": 0.3,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.76
+  },
+  "npc_pain_2": {
+    "duration_s": 0.3,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.47
+  },
+  "npc_pain_3": {
+    "duration_s": 0.3,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.53
+  },
+  "npc_scream_1": {
+    "duration_s": 0.7,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -8.06
+  },
+  "npc_scream_2": {
+    "duration_s": 0.55,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -7.71
+  },
+  "npc_scream_3": {
+    "duration_s": 0.9,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -8.6
+  },
+  "npc_talk_1": {
+    "duration_s": 0.4,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.59
+  },
+  "npc_talk_2": {
+    "duration_s": 0.5,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.12
+  },
+  "npc_talk_3": {
+    "duration_s": 0.6,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.57
+  },
+  "npc_talk_4": {
+    "duration_s": 0.7,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.58
+  },
+  "npc_talk_5": {
+    "duration_s": 0.45,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.69
+  },
+  "npc_talk_6": {
+    "duration_s": 0.55,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.62
+  },
+  "npc_talk_7": {
+    "duration_s": 0.65,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.05
+  },
+  "npc_talk_8": {
+    "duration_s": 0.8,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.89
+  },
+  "ocean_loop": {
+    "duration_s": 6.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -5.83
+  },
+  "pickup": {
+    "duration_s": 0.3,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -7.39
+  },
+  "punch_1": {
+    "duration_s": 0.15,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.65
+  },
+  "punch_2": {
+    "duration_s": 0.15,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.54
+  },
+  "punch_3": {
+    "duration_s": 0.15,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.22
+  },
+  "radio_tune": {
+    "duration_s": 0.6,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.25
+  },
+  "rain_loop": {
+    "duration_s": 4.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -15.38
+  },
+  "ricochet": {
+    "duration_s": 0.5,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.31
+  },
+  "rocket_launch": {
+    "duration_s": 1.2,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -8.13
+  },
+  "seagull_1": {
+    "duration_s": 0.6,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -12.93
+  },
+  "seagull_2": {
+    "duration_s": 0.85,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.11
+  },
+  "seagull_3": {
+    "duration_s": 1.0,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.3
+  },
+  "shot_pistol": {
+    "duration_s": 0.35,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.33
+  },
+  "shot_rifle": {
+    "duration_s": 0.4,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.54
+  },
+  "shot_shotgun": {
+    "duration_s": 0.7,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.71
+  },
+  "shot_smg": {
+    "duration_s": 0.22,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.88
+  },
+  "siren_loop": {
+    "duration_s": 2.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -4.22
+  },
+  "skid_loop": {
+    "duration_s": 1.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -4.35
+  },
+  "splash": {
+    "duration_s": 0.8,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -11.56
+  },
+  "step_1": {
+    "duration_s": 0.12,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.95
+  },
+  "step_2": {
+    "duration_s": 0.12,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.68
+  },
+  "step_3": {
+    "duration_s": 0.12,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.17
+  },
+  "step_4": {
+    "duration_s": 0.12,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.02
+  },
+  "step_sand_1": {
+    "duration_s": 0.14,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.15
+  },
+  "step_sand_2": {
+    "duration_s": 0.14,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -14.03
+  },
+  "step_sand_3": {
+    "duration_s": 0.14,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.8
+  },
+  "step_sand_4": {
+    "duration_s": 0.14,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.64
+  },
+  "thunder": {
+    "duration_s": 4.0,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.61
+  },
+  "tyre_bump": {
+    "duration_s": 0.2,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -10.7
+  },
+  "ui_click": {
+    "duration_s": 0.08,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -17.95
+  },
+  "ui_hover": {
+    "duration_s": 0.05,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -9.01
+  },
+  "wanted": {
+    "duration_s": 0.7,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -8.49
+  },
+  "whiz": {
+    "duration_s": 0.25,
+    "loop": false,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -13.05
+  },
+  "wind_loop": {
+    "duration_s": 6.0,
+    "loop": true,
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -5.57
+  }
+}

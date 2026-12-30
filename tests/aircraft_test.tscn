@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://tests/aircraft_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://scripts/aircraft/plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://scripts/aircraft/helicopter.gd" id="3_heli"]
+[ext_resource type="Script" path="res://scripts/aircraft/boat.gd" id="4_boat"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(4000, 2, 4000)
+
+
+
+
+[node name="AircraftTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Plane" type="RigidBody3D" parent="."]
+position = Vector3(-300, 3.6, 240)
+collision_layer = 2
+collision_mask = 15
+script = ExtResource("2_plane")
+
+[node name="Helicopter" type="RigidBody3D" parent="."]
+position = Vector3(-900, 3.1, -300)
+collision_layer = 2
+collision_mask = 15
+script = ExtResource("3_heli")
+
+[node name="Boat" type="RigidBody3D" parent="."]
+position = Vector3(3000, 0.4, 0)
+collision_layer = 2
+collision_mask = 15
+script = ExtResource("4_boat")
