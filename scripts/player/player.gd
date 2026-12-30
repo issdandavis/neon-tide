@@ -137,6 +137,9 @@ func _recover_from_fall(fell_at: Vector3) -> void:
 
 
 func _read_input(delta: float) -> void:
+	if LearnBridge.active:
+		LearnBridge.apply_to_player(self, delta)
+		return
 	if ride != null:
 		# sitting in a ride: nothing to steer, F gets off, C changes the view
 		wish_dir = Vector3.ZERO

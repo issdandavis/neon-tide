@@ -1133,12 +1133,15 @@ func _start_gameplay() -> void:
 	boats.build()
 	hud.start_requested.connect(_on_start_requested)
 	hud.add_blip(airport.marker, "aircraft")
-	if Game.get_arg("autotest") == "":
+	if Game.get_arg("autotest") == "" and not Game.args.has("learn-bridge"):
 		player.rig.orbit_center = spot["pos"]
 		player.rig.orbit_radius = 7.5
 		player.rig.orbit_height = 2.2
 		player.rig.set_mode(CameraRig.Mode.ORBIT)
 		hud.show_title(true)
+	elif Game.args.has("learn-bridge"):
+		player.rig.set_mode(CameraRig.Mode.FOOT)
+		player.rig.yaw = spot["yaw"]
 	_wire_events()
 	print("GAME started at ", spot["pos"], " on ", e.name)
 

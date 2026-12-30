@@ -87,6 +87,19 @@ python3 tools/audio/gen_busker.py
 
 After regenerating models, textures, or sounds, run `godot --headless --path . --import` once.
 
+## Learn Bridge
+
+Any AI can train on San Verano: reset an episode, send an action, read observation, reward, and done.
+The normal game stays as it is unless the learn bridge is started.
+
+```bash
+godot --headless --fixed-fps 60 --path . -- --learn-bridge --learn-port 8870 --learn-speed 8
+python learn/examples/random_agent.py --port 8870 --greedy
+python learn/examples/llm_agent.py --port 8870 --task walk_dest
+```
+
+Protocol, rewards, tasks (`walk_dest`, `drive_waypoint`), and Windows notes: [`learn/README.md`](learn/README.md).
+
 ## Known Rough Edges
 
 - The on-foot camera can clip through a passing cabin when standing on the Ferris wheel boarding platform.
