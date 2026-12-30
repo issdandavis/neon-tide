@@ -10,6 +10,24 @@ class LearnError(Exception):
     pass
 
 
+def _jsonable(value):
+    """Turn NumPy scalars and arrays into JSON-native values.
+
+    Gymnasium Discrete.sample() returns a NumPy integer, which json.dumps rejects.
+    """
+    if isinstance(value, dict):
+        return {k: _jsonable(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_jsonable(v) for v in value]
+    item = getattr(value, "item", None)
+    if callable(item) and getattr(value, "shape", None) == ():
+        return item()
+    tolist = getattr(value, "tolist", None)
+    if callable(tolist) and not isinstance(value, (str, bytes, bytearray)):
+        return _jsonable(tolist())
+    return value
+
+
 class LearnClient:
     def __init__(self, port=DEFAULT_PORT, host="127.0.0.1", connect_timeout=60.0):
         deadline = time.time() + connect_timeout
@@ -57,7 +75,7 @@ class LearnClient:
         return self.call("reset", **kw)
 
     def step(self, action):
-        return self.call("step", action=action)
+        return self.call("step", action=_jsonable(action))
 
     def observe(self):
         return self.call("observe")

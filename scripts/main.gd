@@ -1328,6 +1328,11 @@ func _give_all_weapons() -> void:
 
 
 func _on_player_died(_who: Node3D) -> void:
+	# Training episodes reset on their own. A delayed clinic respawn would
+	# teleport the player out of a later episode.
+	if LearnBridge.active:
+		_respawn_t = -1.0
+		return
 	_respawn_t = RESPAWN_DELAY
 	hud.hint("", 0.0)
 

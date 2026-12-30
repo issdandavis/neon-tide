@@ -88,6 +88,10 @@ func _boot_world() -> void:
 		if Game.player != null and Game.main != null and Game.hud != null:
 			_world_ready = true
 			_prepare_session()
+			if "--learn-test" in OS.get_cmdline_user_args():
+				var tester: Node = load("res://tests/learn_bridge_test.gd").new()
+				tester.name = "LearnBridgeTest"
+				add_child(tester)
 			return
 	printerr("LEARN_BRIDGE_WORLD_FAILED")
 	get_tree().quit(4)
@@ -309,7 +313,10 @@ func _reset(req: Dictionary) -> Dictionary:
 		spec = TASKS[task]
 		reward_name = str(spec["reward"])
 	if req.has("reward"):
-		reward_name = str(req.get("reward"))
+		var requested := str(req.get("reward"))
+		if not _known_reward(requested):
+			return _fail("bad_reward", "unknown reward '%s'" % requested)
+		reward_name = requested
 	seed_used = int(req.get("seed", 1))
 	await _reset_episode()
 	steps = 0
@@ -324,6 +331,7 @@ func _reset_episode() -> void:
 	var player := Game.player as Player
 	var main: Node = Game.main
 	Game.set_wanted(0)
+	_cancel_gameplay_respawn()
 	if player.current_vehicle != null:
 		player.exit_vehicle()
 	if not player.alive:
@@ -333,6 +341,7 @@ func _reset_episode() -> void:
 	_hero = _find_hero_car()
 	_place_course(main)
 	_quiet_traffic()
+	_restore_hero()
 	if bool(spec.get("drive", false)):
 		await _place_drive(player)
 	else:
@@ -386,11 +395,40 @@ func _place_course(main: Node) -> void:
 		goal = Vector3(kerb1.x, y1, kerb1.y)
 
 
+func _cancel_gameplay_respawn() -> void:
+	var main: Node = Game.main
+	if main != null:
+		main.set("_respawn_t", -1.0)
+
+
+func _known_reward(name: String) -> bool:
+	return name in ["walk_dest", "walk_campus", "drive_waypoint", "sparse_arrive", "stay_put"]
+
+
+func _restore_hero() -> void:
+	if _hero != null and is_instance_valid(_hero) and _hero.is_alive():
+		_hero.repair()
+		_hero.health = _hero.max_health
+		return
+	if _hero != null and is_instance_valid(_hero):
+		var player := Game.player as Player
+		if player != null and player.current_vehicle == _hero:
+			player.exit_vehicle()
+		_hero.name = "HeroCarWreck"
+		_hero.queue_free()
+	_hero = Vehicle.create("sport", Color(0.93, 0.36, 0.10))
+	_hero.name = "HeroCar"
+	Game.main.add_child(_hero)
+	var traffic: Variant = Game.main.get("traffic")
+	if traffic != null and traffic.get("foreign_vehicles") is Array:
+		(traffic.get("foreign_vehicles") as Array).append(_hero)
+	# Let queue_free finish so the next lookup does not keep the wreck.
+	# The caller waits on physics frames after placing the car.
+
+
 func _place_drive(player: Player) -> void:
-	if _hero == null:
-		_hero = Vehicle.create("sedan", Color(0.93, 0.36, 0.10))
-		_hero.name = "HeroCar"
-		Game.main.add_child(_hero)
+	if _hero == null or not is_instance_valid(_hero) or not _hero.is_alive():
+		_restore_hero()
 	_hero.health = _hero.max_health
 	_hero.linear_velocity = Vector3.ZERO
 	_hero.angular_velocity = Vector3.ZERO
@@ -465,14 +503,16 @@ func _step(req: Dictionary) -> Dictionary:
 	var obs := observation()
 	var arrived := float(obs["goal_dist"]) <= float(spec["arrive_m"])
 	var failed := _failed(obs)
-	var trunc := (not arrived) and (failed or steps >= int(spec["max_steps"]))
-	episode_done = arrived or trunc
+	# Failures end the episode. Truncation is only the step limit.
+	var terminated := arrived or failed
+	var trunc := (not terminated) and steps >= int(spec["max_steps"])
+	episode_done = terminated or trunc
 	var reward := _reward(prev_obs, obs, arrived, failed)
 	prev_obs = obs
 	stick = Vector2.ZERO
 	use_car_axes = false
 	get_tree().paused = true
-	return {"ok": true, "obs": obs, "reward": reward, "done": arrived, "truncated": trunc, "info": _info(arrived)}
+	return {"ok": true, "obs": obs, "reward": reward, "done": terminated, "truncated": trunc, "info": _info(arrived, failed)}
 
 
 func _failed(obs: Dictionary) -> bool:
@@ -585,30 +625,36 @@ func _nearby(p: Vector3) -> Array:
 
 
 func _reward(prev: Dictionary, obs: Dictionary, arrived: bool, failed: bool) -> float:
+	# Score by the requested reward name, matching learn/rewards.py.
 	if reward_name == "stay_put":
 		return 0.0
 	if reward_name == "sparse_arrive":
-		return 1.0 if arrived else -0.01
+		var arrive_m := 8.0 if bool(obs.get("in_vehicle", false)) else 2.5
+		return 1.0 if float(obs.get("goal_dist", 99.0)) <= arrive_m else -0.01
 	var before := float(prev.get("goal_dist", obs.get("goal_dist", 0.0)))
 	var after := float(obs.get("goal_dist", 0.0))
-	var progress := 0.1 if not bool(spec.get("drive", false)) else 0.05
-	var r := (before - after) * progress - 0.01
-	if arrived:
-		r += 1.0
-	if failed:
-		r -= 0.5
-	if bool(spec.get("drive", false)):
+	if reward_name == "drive_waypoint":
+		var r := (before - after) * 0.05 - 0.01
+		if after <= 8.0:
+			r += 1.0
+		if bool(obs.get("crashed", false)) or failed:
+			r -= 0.5
 		r -= (1.0 - float(obs.get("vehicle_health", 1.0))) * 0.05
-	return snappedf(r, 0.0001)
+		return snappedf(r, 0.0001)
+	var walk := (before - after) * 0.1 - 0.01
+	if after <= 2.5:
+		walk += 1.0
+	return snappedf(walk, 0.0001)
 
 
-func _parse_action(action):
-	use_car_axes = false
-	want_enter = false
-	want_exit = false
-	want_jump = false
-	want_sprint = false
-	want_handbrake = false
+func _parse_action(action, reset_flags := true):
+	if reset_flags:
+		use_car_axes = false
+		want_enter = false
+		want_exit = false
+		want_jump = false
+		want_sprint = false
+		want_handbrake = false
 	if typeof(action) == TYPE_INT or typeof(action) == TYPE_FLOAT:
 		var i := int(action)
 		if i < 0 or i >= DISCRETE.size():
@@ -637,12 +683,12 @@ func _parse_action(action):
 			stick = Vector2(-drive_steer, -drive_throttle)
 			return stick
 		if action.has("discrete"):
-			return _parse_action(action["discrete"])
+			return _parse_action(action["discrete"], false)
 		if action.has("stick") and typeof(action["stick"]) == TYPE_ARRAY and action["stick"].size() == 2:
 			stick = _clip_stick(float(action["stick"][0]), float(action["stick"][1]))
 			return stick
 		if action.has("move"):
-			return _parse_action(action["move"])
+			return _parse_action(action["move"], false)
 		if want_enter or want_exit or want_jump:
 			stick = Vector2.ZERO
 			return stick
@@ -657,10 +703,11 @@ func _clip_stick(x: float, z: float) -> Vector2:
 	return Vector2(x, z)
 
 
-func _info(arrived: bool) -> Dictionary:
+func _info(arrived: bool, failed := false) -> Dictionary:
 	return {
 		"task": task, "reward": reward_name, "steps": steps, "seed": seed_used,
-		"arrived": arrived, "crashed": crashed, "backend": "godot", "game": GAME_ID, "speed": speed,
+		"arrived": arrived, "failed": failed, "crashed": crashed, "backend": "godot", "game": GAME_ID, "speed": speed,
+		"jump": want_jump, "sprint": want_sprint,
 	}
 
 

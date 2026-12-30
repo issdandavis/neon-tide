@@ -29,6 +29,15 @@ except ImportError:
     gym_spaces = None
 
 
+def _native_action(action):
+    """Gymnasium Discrete.sample() returns a NumPy integer; JSON needs a Python int."""
+    if isinstance(action, np.ndarray):
+        action = action.tolist()
+    elif isinstance(action, np.generic):
+        action = action.item()
+    return action
+
+
 def _base():
     return gym.Env if gym is not None else object
 
@@ -36,7 +45,9 @@ def _base():
 class HarborLearnEnv(_base()):
     metadata = {"render_modes": []}
 
-    def __init__(self, port=None, task="walk_dest", reward="walk_dest", speed=8.0, discrete=True, seed=1):
+    def __init__(self, port=None, task="walk_dest", reward=None, speed=8.0, discrete=True, seed=1):
+        if reward is None:
+            reward = "drive_waypoint" if task == "drive_waypoint" else "walk_dest"
         self.port, self.task, self.speed, self.discrete, self._seed = port, task, speed, discrete, seed
         self.reward_name = reward if isinstance(reward, str) else "custom"
         self.reward_fn = reward if callable(reward) else None
@@ -77,8 +88,7 @@ class HarborLearnEnv(_base()):
 
     def step(self, action):
         self._ensure()
-        if isinstance(action, np.ndarray):
-            action = action.tolist()
+        action = _native_action(action)
         if self.discrete and isinstance(action, (list, tuple)) and len(action) == 1:
             action = int(action[0])
         out = self.client.step(action)

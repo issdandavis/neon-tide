@@ -88,5 +88,7 @@ The White Hat client (`from learn.env import HarborLearnEnv`) can talk to this g
 ## Check
 
 ```
+python tools/test_learn_unit.py
+godot --headless --path . -- --learn-bridge --learn-test --learn-port 8891
 python tools/check_learn.py
 ```
